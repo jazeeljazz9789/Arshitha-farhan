@@ -45,7 +45,7 @@ export default function HeroSection() {
 
         <FadeIn delay={300} className="space-y-1.5 sm:space-y-2">
           <h1 className="font-cormorant text-[32px] xs:text-[36px] sm:text-[50px] md:text-[62px] lg:text-[70px] font-normal tracking-wider text-white uppercase leading-[1.1] select-none drop-shadow-md">
-            {groomDisplayName}
+            {brideDisplayName}
           </h1>
 
           <div className="flex items-center justify-center gap-4 py-1">
@@ -57,7 +57,7 @@ export default function HeroSection() {
           </div>
 
           <h1 className="font-cormorant text-[32px] xs:text-[36px] sm:text-[50px] md:text-[62px] lg:text-[70px] font-normal tracking-wider text-white uppercase leading-[1.1] select-none drop-shadow-md">
-            {brideDisplayName}
+            {groomDisplayName}
           </h1>
         </FadeIn>
 

@@ -45,25 +45,27 @@ export default function VenueSection() {
               <ExternalLink className="w-3.5 h-3.5 ml-0.5 opacity-90 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
-            {/* Departure Info Box */}
-            <div className="mt-8 pt-6 border-t border-[#EDE4D3] text-left">
-              <div className="flex items-start gap-3 bg-[#FAF7F0] p-4 rounded-2xl border border-[#E5DCCB]">
-                <Navigation className="w-5 h-5 text-[#B89B63] shrink-0 mt-0.5" />
-                <div className="text-xs">
-                  <span className="font-semibold text-[#29251F] uppercase tracking-wide block mb-0.5">
-                    {event.departure.label}:
-                  </span>
-                  <a
-                    href={event.departure.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#967A3E] hover:underline font-medium"
-                  >
-                    {event.departure.location} (Click for directions)
-                  </a>
+            {/* Departure Info Box (if applicable) */}
+            {event.departure && (
+              <div className="mt-8 pt-6 border-t border-[#EDE4D3] text-left">
+                <div className="flex items-start gap-3 bg-[#FAF7F0] p-4 rounded-2xl border border-[#E5DCCB]">
+                  <Navigation className="w-5 h-5 text-[#B89B63] shrink-0 mt-0.5" />
+                  <div className="text-xs">
+                    <span className="font-semibold text-[#29251F] uppercase tracking-wide block mb-0.5">
+                      {event.departure.label}:
+                    </span>
+                    <a
+                      href={event.departure.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#967A3E] hover:underline font-medium"
+                    >
+                      {event.departure.location} (Click for directions)
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </FadeIn>
       </div>

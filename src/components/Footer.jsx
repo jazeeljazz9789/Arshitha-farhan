@@ -21,11 +21,11 @@ export default function Footer() {
           </span>
 
           <h2 className="font-cormorant text-2xl sm:text-3xl md:text-4xl text-[#B89B63] font-normal tracking-wider uppercase my-4 flex flex-col lg:flex-row items-center justify-center gap-1.5 sm:gap-2 lg:gap-4">
-            <span className="whitespace-nowrap">{groomName}</span>
+            <span className="whitespace-nowrap">{brideName}</span>
             <span className="text-lg sm:text-xl lg:text-2xl text-[#B89B63] select-none leading-none" aria-hidden="true">
               ♥
             </span>
-            <span className="whitespace-nowrap">{brideName}</span>
+            <span className="whitespace-nowrap">{groomName}</span>
           </h2>
 
           <Divider variant="gold" className="my-4" />
@@ -40,11 +40,13 @@ export default function Footer() {
             {footer.closingBlessing}
           </p>
 
-          {family?.warmRegards && (
+          {family?.sharingHappiness && family.sharingHappiness.length > 0 && (
             <div className="mt-5 pt-4 border-t border-[#E5DCCB]/80 max-w-sm mx-auto">
-              <p className="font-cormorant text-lg sm:text-xl text-[#5F5A52] tracking-wide">
-                <span>Warm Regards From: </span>
-                <span className="font-semibold text-[#29251F]">{family.warmRegards}</span>
+              <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-[#7A7366] font-semibold block mb-1">
+                Sharing Happiness
+              </span>
+              <p className="font-cormorant text-lg sm:text-xl text-[#29251F] font-semibold tracking-wide">
+                {family.sharingHappiness.join(" • ")}
               </p>
             </div>
           )}

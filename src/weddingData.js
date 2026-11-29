@@ -1,57 +1,54 @@
 export const WEDDING_CONFIG = {
   couple: {
-    groom: {
-      name: "FARHAN AHAMED",
-      prefix: "H.",
-      fullName: "H. Farhan Ahamed",
-      father: "Mr. Hameed",
-      mother: "Mrs. Latheefa Beevi",
-      grandparents: "Grand S/o. (Late) Syed Mohammed - (Late) Asma Beevi & (Late) Mohammed Mytheen - Salma Beevi",
-      address: "1-82A, Eluppavilai 1st Street, Thiruvithancode",
-      phone: "8220661566"
-    },
     bride: {
       name: "ARSHITHA",
       prefix: "A.",
-      fullName: "A. Arshitha",
-      father: "Mr. Abdul Gulam Azad",
-      mother: "Mrs. Thoulath Nisha",
-      address: "1-97/B, Near IMS, Thiruvithancode"
+      degree: "M.Com.",
+      fullName: "A. Arshitha, M.Com.",
+      father: "Mr. M. Abdul Gulam Azad",
+      mother: "Mrs. M. Thoulath Nisha",
+      grandparents: "Grand D/o. Mohammed (Late) & Fathima Beevi (Late)",
+      address: "1-97/B Near IMS, Thiruvithancode",
+      phone: "9677717960"
     },
-    combinedName: "H. FARHAN AHAMED & A. ARSHITHA",
+    groom: {
+      name: "FARHAN AHAMED",
+      prefix: "H.",
+      degree: "BBA",
+      fullName: "H. Farhan Ahamed, BBA",
+      father: "Mr. Hameed",
+      mother: "Mrs. Latheefa Beevi",
+      address: "1-82A, Eluppavilai, 1st Street, Thiruvithancode"
+    },
+    combinedName: "A. ARSHITHA & H. FARHAN AHAMED",
     tagline: "We Choose Forever",
     homeSubtitle: "Two Souls · One Journey · Infinite Love",
-    monogram: "FA"
+    monogram: "AF"
   },
   event: {
     day: "Thursday",
     dateDots: "31-12-2026",
     dateBullets: "31-12-2026",
-    dateFormatted: "31 December 2026",
-    hijriDate: "Rajab 22, Hijri 1448",
-    targetIsoDate: "2026-12-31T12:00:00+05:30",
-    time: "12:00 Noon",
+    dateFormatted: "31st December 2026",
+    hijriDate: "Hijiri 1448 (21st Rajab)",
+    targetIsoDate: "2026-12-31T11:30:00+05:30",
+    time: "11.30 A.M. and 12.30 Noon",
     venueName: "Light House Auditorium",
     address: "Light House Auditorium, Azhagiyamandapam, Kanyakumari District, Tamil Nadu",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Light+House+Auditorium+Azhagiyamandapam",
-    departure: {
-      label: "Bridegroom Party Starts from",
-      location: "Masha Mahal, Thiruvithancode",
-      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Masha+Mahal+Thiruvithancode"
-    },
+    departure: null,
     nikkah: {
-      title: "Nikkah",
+      title: "Nikkah Ceremony",
       date: "31-12-2026",
-      time: "12:00 Noon",
+      time: "11.30 A.M. and 12.30 Noon",
       venueName: "Light House Auditorium",
       address: "Azhagiyamandapam, Kanyakumari District, Tamil Nadu",
-      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Light+House+Auditorium+Azhagiyamandapam",
-      partyStartsFrom: "Masha Mahal, Thiruvithancode"
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Light+House+Auditorium+Azhagiyamandapam"
     },
     reception: {
       title: "Nikkah & Feast",
       date: "31-12-2026",
-      time: "12:00 Noon Onwards",
+      time: "11.30 A.M. Onwards",
       venueName: "Light House Auditorium",
       address: "Azhagiyamandapam, Kanyakumari District, Tamil Nadu",
       googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Light+House+Auditorium+Azhagiyamandapam"
@@ -61,11 +58,13 @@ export const WEDDING_CONFIG = {
     bismillahArabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     bismillahEnglish: "In the name of Allah, The most Beneficent and the most Merciful.",
     invitationHeading: "We cordially invite you",
-    invitationMessage: "We cordially invite your esteemed presence with family on the auspicious occasion of the Nikkah of our beloved son H. Farhan Ahamed with A. Arshitha. In Shaa Allah.",
+    invitationMessage: "We cordially invite your esteemed presence with your family at the Nikkah Ceremony of our beloved daughter",
     wedlockDua: {
+      heading: "Wedlock Dua:",
       arabic: "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
-      translation: "May Allah bless you, and shower His blessings upon you, and bring you together in goodness.",
-      reference: "Wedlock Dua • Sunan Abi Dawud [2130]"
+      transliteration: "Barakkallahulaka Vabaraka Alaika Vajama'a Bainakuma Fi Khair",
+      translation: "May Allah bless you, (Your Spouse) and shower his blessings upon yours and join together in goodness.",
+      reference: "Wedlock Dua"
     },
     blessingQuote: {
       arabic: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
@@ -75,8 +74,9 @@ export const WEDDING_CONFIG = {
     marriageQuotes: [
       {
         arabic: "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
-        translation: "May Allah bless you, and shower His blessings upon you, and bring you together in goodness.",
-        reference: "Wedlock Dua • Sunan Abi Dawud [2130]",
+        transliteration: "Barakkallahulaka Vabaraka Alaika Vajama'a Bainakuma Fi Khair",
+        translation: "May Allah bless you, (Your Spouse) and shower his blessings upon yours and join together in goodness.",
+        reference: "Wedlock Dua",
         label: "Wedlock Dua"
       },
       {
@@ -94,12 +94,17 @@ export const WEDDING_CONFIG = {
     ]
   },
   family: {
-    hosts: "Mr. Hameed & Mrs. Latheefa Beevi",
-    hostAddress: "1-82A, Eluppavilai 1st Street, Thiruvithancode",
-    hostPhone: "8220661566",
-    brideParents: "Mr. Abdul Gulam Azad & Mrs. Thoulath Nisha",
-    brideAddress: "1-97/B, Near IMS, Thiruvithancode",
-    warmRegards: "Faizal, Fayas, Mehfin"
+    hosts: "Mr. M. Abdul Gulam Azad & Mrs. M. Thoulath Nisha",
+    hostAddress: "1-97/B Near IMS, Thiruvithancode",
+    hostPhone: "9677717960",
+    brideParents: "Mr. M. Abdul Gulam Azad & Mrs. M. Thoulath Nisha",
+    brideAddress: "1-97/B Near IMS, Thiruvithancode",
+    groomParents: "Mr. Hameed & Mrs. Latheefa Beevi",
+    groomAddress: "1-82A, Eluppavilai, 1st Street, Thiruvithancode",
+    sharingHappiness: [
+      "A. Ashif, B.Tech (IT)",
+      "A. Afnas"
+    ]
   },
   rsvp: {
     title: "Will You Join Us?",
@@ -107,12 +112,12 @@ export const WEDDING_CONFIG = {
     acceptText: "Joyfully Accepts",
     declineText: "Regretfully Declines",
     submitText: "Send Response",
-    contactPhone: "8220661566",
-    googleScriptUrl: "https://script.google.com/macros/s/AKfycbz2WtbDgs3Cf1994rE5gLbgjEv7H3Wn4Tl8zGEKW4PjgEBwUuc7cxZBem0Jequi-Jdu7Q/exec"
+    contactPhone: "9677717960",
+    googleScriptUrl: ""
   },
   footer: {
     heading: "See You On 31-12-2026",
-    coupleText: "H. FARHAN AHAMED ♥ A. ARSHITHA",
+    coupleText: "A. ARSHITHA ♥ H. FARHAN AHAMED",
     subheading: "31-12-2026 · The Beginning of Forever",
     closingBlessing: "With love & infinite blessings"
   },

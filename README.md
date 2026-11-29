@@ -1,6 +1,6 @@
-# Wedding Invitation Web App — H. FARHAN AHAMED & A. ARSHITHA
+# Wedding Invitation Web App — A. ARSHITHA & H. FARHAN AHAMED
 
-A luxury digital wedding invitation web app customized with the invitation details from `invitation  details.pdf`.
+A luxury digital wedding invitation web app designed for the Nikkah Ceremony of A. Arshitha & H. Farhan Ahamed.
 
 Built with **React**, **Vite**, **Tailwind CSS**, and **Lucide Icons**, incorporating typography (Amiri, Cormorant Garamond, Plus Jakarta Sans), animations, background violin music with audio fallbacks, live countdown timer, and interactive RSVP.
 
@@ -8,24 +8,27 @@ Built with **React**, **Vite**, **Tailwind CSS**, and **Lucide Icons**, incorpor
 
 ## 💍 Wedding Details
 
-- **Groom**: **H. Farhan Ahamed**
+- **Inviting Hosts (Bride's Parents)**:
+  - **Mr. M. Abdul Gulam Azad & Mrs. M. Thoulath Nisha**
+  - Address: 1-97/B Near IMS, Thiruvithancode
+  - Contact: 9677717960
+- **Bride**: **A. Arshitha, M.Com.**
+  - Grand D/o: Mohammed (Late) & Fathima Beevi (Late)
+  - Address: 1-97/B Near IMS, Thiruvithancode
+- **Groom**: **H. Farhan Ahamed, BBA**
   - Parents: Mr. Hameed & Mrs. Latheefa Beevi
-  - Grandparents: Grand S/o. (Late) Syed Mohammed - (Late) Asma Beevi & (Late) Mohammed Mytheen - Salma Beevi
-  - Address: 1-82A, Eluppavilai 1st Street, Thiruvithancode
-  - Contact: 8220661566
-- **Bride**: **A. Arshitha**
-  - Parents: Mr. Abdul Gulam Azad & Mrs. Thoulath Nisha
-  - Address: 1-97/B, Near IMS, Thiruvithancode
+  - Address: 1-82A, Eluppavilai, 1st Street, Thiruvithancode
 - **Nikkah Ceremony**:
-  - **Date**: Thursday, 31st December 2026 (Rajab 22, Hijri 1448)
-  - **Time**: 12.00 Noon
-  - **Venue**: Light House Auditorium, Azhagiyamandapam, Kanyakumari District, Tamil Nadu
-  - **Bridegroom Party Starts from**: Masha Mahal, Thiruvithancode
+  - **Date**: Thursday, 31st December 2026 (Hijiri 1448 (21st Rajab))
+  - **Time**: 11.30 A.M. and 12.30 Noon
+  - **Venue**: Light House Auditorium, Azhagiyamandapam
 - **Wedlock Dua**:
   - `بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ`
-  - *"May Allah bless you, and shower His blessings upon you, and bring you together in goodness."*
-- **Warm Regards From**:
-  - Faizal, Fayas, Mehfin
+  - *Barakkallahulaka Vabaraka Alaika Vajama'a Bainakuma Fi Khair*
+  - *"May Allah bless you, (Your Spouse) and shower his blessings upon yours and join together in goodness."*
+- **Sharing Happiness**:
+  - A. Ashif, B.Tech (IT)
+  - A. Afnas
 
 ---
 
@@ -57,9 +60,7 @@ npm run preview
 
 ## 💌 Interactive RSVP Features
 
-- **Private Google Sheet Sync**: Live real-time response capture connected to Google Apps Script.
-- **Instant Email Alerts**: Direct email notifications sent to the host's email.
-- **1-Tap WhatsApp Confirmation**: Instant confirmation dispatch to host WhatsApp (`8220661566`).
+- **1-Tap WhatsApp Confirmation**: Instant confirmation dispatch to host WhatsApp (`9677717960`).
 - **Local Storage Fallback**: Browser-level caching so responses are never lost even offline.
 
 ---
@@ -67,7 +68,7 @@ npm run preview
 ## 🎨 Configuration
 
 All wedding details are cleanly organized in:
-📁 [`src/weddingData.js`](file:///c:/Users/jazee/farhaan%20invitation/src/weddingData.js)
+📁 [`src/weddingData.js`](file:///c:/Users/jazee/arshitha%20invi/src/weddingData.js)
 
 ---
 

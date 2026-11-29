@@ -86,7 +86,7 @@ export default function App() {
             </div>
 
             <p className="font-sans text-xs sm:text-sm tracking-[0.3em] uppercase text-[#b89b63] font-medium drop-shadow-sm">
-              {couple.groom.fullName} &amp; {couple.bride.fullName}
+              {couple.combinedName}
             </p>
           </div>
         </div>

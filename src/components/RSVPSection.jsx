@@ -180,7 +180,7 @@ export default function RSVPSection() {
                       <div className="mt-3 pt-2.5 border-t border-[#E5DCCB]/60">
                         <a
                           href={`https://wa.me/91${rsvp.contactPhone}?text=${encodeURIComponent(
-                            `I have submitted my RSVP for Farhan & Arshitha's Wedding:\n• Name: ${status.submittedName}\n• Attendance: ${status.attendance === "attending" ? "Joyfully Accepts (" + status.guestCount + " Guests)" : "Regretfully Declines"}${status.wishes ? "\n• Wishes / Dua: " + status.wishes : ""}`
+                            `I have submitted my RSVP for Arshitha & Farhan's Wedding:\n• Name: ${status.submittedName}\n• Attendance: ${status.attendance === "attending" ? "Joyfully Accepts (" + status.guestCount + " Guests)" : "Regretfully Declines"}${status.wishes ? "\n• Wishes / Dua: " + status.wishes : ""}`
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -296,7 +296,7 @@ export default function RSVPSection() {
                   rows={3}
                   value={wishes}
                   onChange={(e) => setWishes(e.target.value)}
-                  placeholder="Leave a message, blessings, or prayers for Farhan &amp; Arshitha..."
+                  placeholder="Leave a message, blessings, or prayers for Arshitha &amp; Farhan..."
                   maxLength={1000}
                   className="w-full px-4 py-3 rounded-xl bg-[#FAF7F0] border border-[#E5DCCB] hover:border-[#B89B63]/60 text-[#29251F] placeholder-[#8C8373] text-sm focus:outline-none focus:border-[#B89B63] focus:ring-1 focus:ring-[#B89B63] transition-colors duration-200 resize-none"
                 />

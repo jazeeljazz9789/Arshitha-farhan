@@ -83,23 +83,25 @@ export default function EventsSection() {
                   </a>
                 </div>
 
-                {/* Bridegroom Party Departure */}
-                <div className="pt-3 border-t border-white/10 flex items-start gap-3.5 text-xs text-zinc-300">
-                  <Navigation className="w-4 h-4 text-[#B89B63] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[#B89B63] font-semibold uppercase tracking-wider block mb-0.5">
-                      {event.departure.label}:
-                    </span>
-                    <a
-                      href={event.departure.googleMapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white hover:underline hover:text-[#B89B63] transition-colors font-medium"
-                    >
-                      {event.departure.location}
-                    </a>
+                {/* Bridegroom Party Departure (if applicable) */}
+                {event.departure && (
+                  <div className="pt-3 border-t border-white/10 flex items-start gap-3.5 text-xs text-zinc-300">
+                    <Navigation className="w-4 h-4 text-[#B89B63] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="text-[#B89B63] font-semibold uppercase tracking-wider block mb-0.5">
+                        {event.departure.label}:
+                      </span>
+                      <a
+                        href={event.departure.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-white hover:underline hover:text-[#B89B63] transition-colors font-medium"
+                      >
+                        {event.departure.location}
+                      </a>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           </FadeIn>
@@ -108,11 +110,16 @@ export default function EventsSection() {
           <FadeIn delay={300}>
             <div className="p-6 sm:p-8 rounded-3xl bg-black/50 border border-white/15 backdrop-blur-md text-center">
               <span className="font-sans text-[11px] uppercase tracking-[0.25em] text-[#B89B63] font-semibold block mb-3">
-                Wedlock Dua
+                {islamicText.wedlockDua.heading || "Wedlock Dua:"}
               </span>
               <p lang="ar" dir="rtl" className="font-amiri text-2xl sm:text-3xl text-white mb-2 leading-relaxed">
                 {islamicText.wedlockDua.arabic}
               </p>
+              {islamicText.wedlockDua.transliteration && (
+                <p className="font-cormorant text-base sm:text-lg text-[#D2C3A7] italic mb-3 tracking-wide">
+                  {islamicText.wedlockDua.transliteration}
+                </p>
+              )}
               <p className="font-cormorant italic text-sm sm:text-base text-zinc-300 max-w-lg mx-auto">
                 “{islamicText.wedlockDua.translation}”
               </p>

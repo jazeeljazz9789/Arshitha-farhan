@@ -42,34 +42,11 @@ export default function InvitationCard() {
             </p>
 
             <p className="font-sans text-base sm:text-lg text-[#5F5A52] leading-relaxed font-light max-w-2xl mx-auto mb-8">
-              We cordially invite your esteemed presence with family on the auspicious occasion of the Nikkah of our beloved son
+              {islamicText.invitationMessage}
             </p>
 
-            {/* Groom and Bride Detailed Box */}
+            {/* Bride and Groom Detailed Box */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch pt-2">
-              {/* Groom */}
-              <div className="p-6 rounded-2xl bg-white border border-[#E5DCCB] flex flex-col justify-between">
-                <div>
-                  <span className="font-sans text-[11px] uppercase tracking-widest text-[#B89B63] font-semibold block mb-2">
-                    Bridegroom
-                  </span>
-                  <h3 className="font-cormorant text-2xl sm:text-3xl font-normal text-[#29251F] uppercase tracking-wide">
-                    {couple.groom.fullName}
-                  </h3>
-                  <p className="font-sans text-xs text-[#7A7366] mt-3 leading-relaxed">
-                    S/o. {couple.groom.father} &amp; {couple.groom.mother}
-                  </p>
-                  <p className="font-sans text-[11px] text-[#8C8373] mt-2 italic leading-relaxed">
-                    {couple.groom.grandparents}
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-[#F0E9DC]">
-                  <p className="font-sans text-[11px] text-[#7A7366]">
-                    {couple.groom.address}
-                  </p>
-                </div>
-              </div>
-
               {/* Bride */}
               <div className="p-6 rounded-2xl bg-white border border-[#E5DCCB] flex flex-col justify-between">
                 <div>
@@ -82,6 +59,11 @@ export default function InvitationCard() {
                   <p className="font-sans text-xs text-[#7A7366] mt-3 leading-relaxed">
                     D/o. {couple.bride.father} &amp; {couple.bride.mother}
                   </p>
+                  {couple.bride.grandparents && (
+                    <p className="font-sans text-[11px] text-[#8C8373] mt-2 italic leading-relaxed">
+                      {couple.bride.grandparents}
+                    </p>
+                  )}
                 </div>
                 <div className="mt-4 pt-3 border-t border-[#F0E9DC]">
                   <p className="font-sans text-[11px] text-[#7A7366]">
@@ -89,13 +71,56 @@ export default function InvitationCard() {
                   </p>
                 </div>
               </div>
+
+              {/* Groom */}
+              <div className="p-6 rounded-2xl bg-white border border-[#E5DCCB] flex flex-col justify-between">
+                <div>
+                  <span className="font-sans text-[11px] uppercase tracking-widest text-[#B89B63] font-semibold block mb-2">
+                    Bridegroom
+                  </span>
+                  <h3 className="font-cormorant text-2xl sm:text-3xl font-normal text-[#29251F] uppercase tracking-wide">
+                    {couple.groom.fullName}
+                  </h3>
+                  <p className="font-sans text-xs text-[#7A7366] mt-3 leading-relaxed">
+                    S/o. {couple.groom.father} &amp; {couple.groom.mother}
+                  </p>
+                  {couple.groom.grandparents && (
+                    <p className="font-sans text-[11px] text-[#8C8373] mt-2 italic leading-relaxed">
+                      {couple.groom.grandparents}
+                    </p>
+                  )}
+                </div>
+                <div className="mt-4 pt-3 border-t border-[#F0E9DC]">
+                  <p className="font-sans text-[11px] text-[#7A7366]">
+                    {couple.groom.address}
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="mt-8">
               <span className="font-cormorant italic text-lg sm:text-xl text-[#B89B63]">
-                In Shaa Allah
+                “In Shaa Allah”
               </span>
             </div>
+
+            {family.sharingHappiness && family.sharingHappiness.length > 0 && (
+              <div className="mt-8 pt-6 border-t border-[#E5DCCB] max-w-md mx-auto">
+                <span className="font-sans text-[11px] uppercase tracking-[0.25em] text-[#B89B63] font-semibold block mb-2">
+                  Sharing Happiness
+                </span>
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-[#453F36] font-medium font-sans">
+                  {family.sharingHappiness.map((person, idx) => (
+                    <span key={idx} className="inline-block">
+                      {person}
+                      {idx < family.sharingHappiness.length - 1 && (
+                        <span className="mx-2 text-[#B89B63]">·</span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </FadeIn>
 

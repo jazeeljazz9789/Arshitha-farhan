@@ -17,10 +17,10 @@ export default function CoverScreen({ onEnter, isEntering = false }) {
   const infinityDelay = bismillahEnd;
   const taglineStart = infinityDelay + 120;
   const dividerDelay = taglineStart + 120 * taglineWords.length + 80;
-  const groomStart = dividerDelay + 130;
-  const ampersandDelay = groomStart + 120 * groomWords.length + 50;
-  const brideStart = ampersandDelay + 130;
-  const dateDelay = brideStart + 130 * brideWords.length + 80;
+  const brideStart = dividerDelay + 130;
+  const ampersandDelay = brideStart + 120 * brideWords.length + 50;
+  const groomStart = ampersandDelay + 130;
+  const dateDelay = groomStart + 130 * groomWords.length + 80;
   const buttonDelay = dateDelay + 150;
 
   return (
@@ -96,15 +96,15 @@ export default function CoverScreen({ onEnter, isEntering = false }) {
         {/* Animated Couple Names */}
         <div className="my-4 sm:my-6 space-y-2">
           <h2 className="font-cormorant text-3xl sm:text-4xl md:text-5xl font-normal tracking-wider text-white uppercase leading-tight">
-            {groomWords.map((word, idx) => (
+            {brideWords.map((word, idx) => (
               <React.Fragment key={idx}>
                 <span
                   className="animate-opening-word"
-                  style={{ animationDelay: `${groomStart + 120 * idx}ms` }}
+                  style={{ animationDelay: `${brideStart + 120 * idx}ms` }}
                 >
                   {word}
                 </span>
-                {idx < groomWords.length - 1 && " "}
+                {idx < brideWords.length - 1 && " "}
               </React.Fragment>
             ))}
           </h2>
@@ -119,15 +119,15 @@ export default function CoverScreen({ onEnter, isEntering = false }) {
           </div>
 
           <h2 className="font-cormorant text-3xl sm:text-4xl md:text-5xl font-normal tracking-wider text-white uppercase leading-tight">
-            {brideWords.map((word, idx) => (
+            {groomWords.map((word, idx) => (
               <React.Fragment key={idx}>
                 <span
                   className="animate-opening-word"
-                  style={{ animationDelay: `${brideStart + 130 * idx}ms` }}
+                  style={{ animationDelay: `${groomStart + 130 * idx}ms` }}
                 >
                   {word}
                 </span>
-                {idx < brideWords.length - 1 && " "}
+                {idx < groomWords.length - 1 && " "}
               </React.Fragment>
             ))}
           </h2>
