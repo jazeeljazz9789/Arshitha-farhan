@@ -60,7 +60,8 @@ npm run preview
 
 ## 💌 Interactive RSVP Features
 
-- **1-Tap WhatsApp Confirmation**: Instant confirmation dispatch to host WhatsApp (`9677717960`).
+- **Direct Email Delivery**: Live real-time response dispatch straight to host's email (`jazeeljazz9789@gmail.com`).
+- **Google Sheets Cloud Sync**: Automatic spreadsheet row logging for all attendee confirmations and wishes.
 - **Local Storage Fallback**: Browser-level caching so responses are never lost even offline.
 
 ---

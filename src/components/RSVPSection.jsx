@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, AlertCircle, Phone, MessageCircle } from 'lucide-react';
+import { Send, AlertCircle, Phone } from 'lucide-react';
 import FadeIn from './FadeIn';
 import SmilingFace from './SmilingFace';
 import SadFace from './SadFace';
@@ -55,12 +55,6 @@ export default function RSVPSection() {
 
     setIsSubmitting(true);
 
-    const waText = `Assalamu Alaikum! 💍\nWedding RSVP for A. Arshitha & H. Farhan Ahamed:\n• Guest Name: ${trimmedName}\n• Attendance: ${
-      isAttending ? `Joyfully Accepts (${finalGuestCount} Guests)` : "Regretfully Declines"
-    }${wishes.trim() ? `\n• Wishes / Dua: ${wishes.trim()}` : ""}`;
-
-    const waUrl = `https://wa.me/91${rsvp.contactPhone}?text=${encodeURIComponent(waText)}`;
-
     try {
       // 1. Direct Email Notification to jazeeljazz9789@gmail.com
       if (rsvp.notificationEmail) {
@@ -86,7 +80,7 @@ export default function RSVPSection() {
         }
       }
 
-      // 2. Optional Google Sheet sync
+      // 2. Google Spreadsheet sync (via Google Apps Script Web App)
       if (rsvp.googleScriptUrl) {
         try {
           await fetch(rsvp.googleScriptUrl, {
@@ -105,22 +99,16 @@ export default function RSVPSection() {
         }
       }
 
-      // 3. Automatically launch WhatsApp so the host directly receives the message on phone
-      try {
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-      } catch (err) {
-        console.warn("Could not open WhatsApp automatically:", err);
-      }
-
       setStatus({
         type: "success",
         attendance,
         submittedName: trimmedName,
         guestCount: finalGuestCount,
         wishes: wishes.trim(),
-        waUrl,
         title: isAttending ? "RSVP Submitted Successfully!" : `Thank you, ${trimmedName}`,
-        message: `Thank you! Your response has been emailed to the host (${rsvp.notificationEmail || "jazeeljazz9789@gmail.com"}) and prepared for WhatsApp (+91 ${rsvp.contactPhone}).`
+        message: isAttending
+          ? `Alhamdulillah! Thank you, ${trimmedName}. Your response has been recorded and sent to the host. We eagerly look forward to celebrating with you!`
+          : `Thank you, ${trimmedName}. Your response has been recorded. Please remember us in your prayers and duas.`
       });
 
       try {
@@ -151,7 +139,7 @@ export default function RSVPSection() {
       setName("");
       setWishes("");
     } catch (e) {
-      setStatus({ type: "error", message: "Error submitting RSVP. Please try again or message via WhatsApp directly." });
+      setStatus({ type: "error", message: "Error submitting RSVP. Please check your connection and try again." });
     } finally {
       setIsSubmitting(false);
     }
@@ -197,20 +185,7 @@ export default function RSVPSection() {
                     <p className="font-semibold font-sans mb-1 text-[#29251F]">
                       {status.type === "success" ? status.title || "Response Received" : "Notice"}
                     </p>
-                    <p className="text-[#5F5A52] font-sans mb-2">{status.message}</p>
-                    {status.type === "success" && status.waUrl && (
-                      <div className="mt-3 pt-3 border-t border-[#E5DCCB]">
-                        <a
-                          href={status.waUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-sm hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
-                        >
-                          <MessageCircle className="w-4 h-4" />
-                          <span>Open WhatsApp to Send Message</span>
-                        </a>
-                      </div>
-                    )}
+                    <p className="text-[#5F5A52] font-sans">{status.message}</p>
                   </div>
                 </div>
               </div>
@@ -322,25 +297,20 @@ export default function RSVPSection() {
                 />
               </div>
 
-              <div>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="group w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-sans text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase active:scale-[0.98] hover:scale-[1.01] hover:shadow-lg hover:shadow-[#25D366]/25 disabled:opacity-50 disabled:pointer-events-none transition-all duration-300 flex items-center justify-center gap-2 min-h-[48px] cursor-pointer shadow-md shadow-[#25D366]/20"
-                >
-                  {isSubmitting ? (
-                    <span>Preparing Message...</span>
-                  ) : (
-                    <>
-                      <MessageCircle className="w-4 h-4 text-white" />
-                      <span>Send RSVP via WhatsApp</span>
-                    </>
-                  )}
-                </button>
-                <p className="text-center font-sans text-[11px] text-[#7A7366] mt-2">
-                  Delivers your RSVP &amp; wishes directly to the host (+91 {rsvp.contactPhone})
-                </p>
-              </div>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="group w-full py-3.5 rounded-full bg-[#B89B63] hover:bg-[#A68A52] text-white font-sans text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase active:scale-[0.98] hover:scale-[1.01] hover:shadow-lg hover:shadow-[#B89B63]/25 disabled:opacity-50 disabled:pointer-events-none transition-all duration-300 flex items-center justify-center gap-2 min-h-[46px] cursor-pointer shadow-md shadow-[#B89B63]/20"
+              >
+                {isSubmitting ? (
+                  <span>Sending Response...</span>
+                ) : (
+                  <>
+                    <Send className="w-3.5 h-3.5 text-white transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                    <span>{rsvp.submitText || "Send Response"}</span>
+                  </>
+                )}
+              </button>
             </form>
           </div>
         </FadeIn>
