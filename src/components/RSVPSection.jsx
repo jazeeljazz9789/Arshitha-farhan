@@ -51,8 +51,15 @@ export default function RSVPSection() {
     }
 
     const finalGuestCount = attendance === "attending" ? Math.max(1, parseInt(guestCount, 10) || 1) : 0;
+    const isAttending = attendance === "attending";
 
     setIsSubmitting(true);
+
+    const waText = `Assalamu Alaikum! 💍\nWedding RSVP for A. Arshitha & H. Farhan Ahamed:\n• Guest Name: ${trimmedName}\n• Attendance: ${
+      isAttending ? `Joyfully Accepts (${finalGuestCount} Guests)` : "Regretfully Declines"
+    }${wishes.trim() ? `\n• Wishes / Dua: ${wishes.trim()}` : ""}`;
+
+    const waUrl = `https://wa.me/91${rsvp.contactPhone}?text=${encodeURIComponent(waText)}`;
 
     try {
       if (rsvp.googleScriptUrl) {
@@ -63,7 +70,7 @@ export default function RSVPSection() {
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               guest_name: trimmedName,
-              attendance: attendance === "attending" ? "Joyfully Accepts" : "Regretfully Declines",
+              attendance: isAttending ? "Joyfully Accepts" : "Regretfully Declines",
               guest_count: finalGuestCount,
               message: wishes.trim()
             })
@@ -71,34 +78,24 @@ export default function RSVPSection() {
         } catch (err) {
           console.warn("Google Sheet sync notice:", err);
         }
-      } else {
-        try {
-          await fetch("/api/rsvp", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              guest_name: trimmedName,
-              attendance,
-              guest_count: finalGuestCount,
-              message: wishes.trim()
-            })
-          });
-        } catch (err) {
-          console.warn("Network request failed, caching locally:", err);
-        }
       }
 
-      const isAttending = attendance === "attending";
+      // Automatically launch WhatsApp so the host directly receives the message
+      try {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      } catch (err) {
+        console.warn("Could not open WhatsApp automatically:", err);
+      }
+
       setStatus({
         type: "success",
         attendance,
         submittedName: trimmedName,
         guestCount: finalGuestCount,
         wishes: wishes.trim(),
-        title: isAttending ? "Response Received" : `Thank you, ${trimmedName}`,
-        message: isAttending
-          ? `Alhamdulillah! Thank you, ${trimmedName}. We eagerly look forward to celebrating with you!`
-          : "Please remember us in your duas and pray for our marriage."
+        waUrl,
+        title: isAttending ? "RSVP Prepared for WhatsApp!" : `Thank you, ${trimmedName}`,
+        message: `Your message has been formatted for the host (+91 ${rsvp.contactPhone}). If WhatsApp did not open automatically, tap the button below to deliver your message:`
       });
 
       try {
@@ -129,7 +126,7 @@ export default function RSVPSection() {
       setName("");
       setWishes("");
     } catch (e) {
-      setStatus({ type: "error", message: "Network error. Please check your connection and try again." });
+      setStatus({ type: "error", message: "Error submitting RSVP. Please try again or message via WhatsApp directly." });
     } finally {
       setIsSubmitting(false);
     }
@@ -175,19 +172,17 @@ export default function RSVPSection() {
                     <p className="font-semibold font-sans mb-1 text-[#29251F]">
                       {status.type === "success" ? status.title || "Response Received" : "Notice"}
                     </p>
-                    <p className="text-[#5F5A52] font-sans">{status.message}</p>
-                    {status.type === "success" && rsvp.contactPhone && (
-                      <div className="mt-3 pt-2.5 border-t border-[#E5DCCB]/60">
+                    <p className="text-[#5F5A52] font-sans mb-2">{status.message}</p>
+                    {status.type === "success" && status.waUrl && (
+                      <div className="mt-3 pt-3 border-t border-[#E5DCCB]">
                         <a
-                          href={`https://wa.me/91${rsvp.contactPhone}?text=${encodeURIComponent(
-                            `I have submitted my RSVP for Arshitha & Farhan's Wedding:\n• Name: ${status.submittedName}\n• Attendance: ${status.attendance === "attending" ? "Joyfully Accepts (" + status.guestCount + " Guests)" : "Regretfully Declines"}${status.wishes ? "\n• Wishes / Dua: " + status.wishes : ""}`
-                          )}`}
+                          href={status.waUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-semibold tracking-wide transition-all duration-200 shadow-sm cursor-pointer"
+                          className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-sm hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
                         >
-                          <MessageCircle className="w-3.5 h-3.5" />
-                          <span>Send WhatsApp Confirmation</span>
+                          <MessageCircle className="w-4 h-4" />
+                          <span>Open WhatsApp to Send Message</span>
                         </a>
                       </div>
                     )}
@@ -302,20 +297,25 @@ export default function RSVPSection() {
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="group w-full py-3.5 rounded-full bg-[#B89B63] hover:bg-[#A68A52] text-white font-sans text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase active:scale-[0.98] hover:scale-[1.01] hover:shadow-lg hover:shadow-[#B89B63]/25 disabled:opacity-50 disabled:pointer-events-none transition-all duration-300 flex items-center justify-center gap-2 min-h-[46px] cursor-pointer shadow-md shadow-[#B89B63]/20"
-              >
-                {isSubmitting ? (
-                  <span>Sending Response...</span>
-                ) : (
-                  <>
-                    <Send className="w-3.5 h-3.5 text-white transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
-                    <span>{rsvp.submitText}</span>
-                  </>
-                )}
-              </button>
+              <div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="group w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-sans text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase active:scale-[0.98] hover:scale-[1.01] hover:shadow-lg hover:shadow-[#25D366]/25 disabled:opacity-50 disabled:pointer-events-none transition-all duration-300 flex items-center justify-center gap-2 min-h-[48px] cursor-pointer shadow-md shadow-[#25D366]/20"
+                >
+                  {isSubmitting ? (
+                    <span>Preparing Message...</span>
+                  ) : (
+                    <>
+                      <MessageCircle className="w-4 h-4 text-white" />
+                      <span>Send RSVP via WhatsApp</span>
+                    </>
+                  )}
+                </button>
+                <p className="text-center font-sans text-[11px] text-[#7A7366] mt-2">
+                  Delivers your RSVP &amp; wishes directly to the host (+91 {rsvp.contactPhone})
+                </p>
+              </div>
             </form>
           </div>
         </FadeIn>
