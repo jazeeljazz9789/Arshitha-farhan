@@ -56,10 +56,33 @@ export default function RSVPSection() {
     setIsSubmitting(true);
 
     try {
-      // 1. Direct Email Notification to jazeeljazz9789@gmail.com
+      const payload = {
+        guest_name: trimmedName,
+        attendance: isAttending ? `Joyfully Accepts (${finalGuestCount} Guests)` : "Regretfully Declines",
+        guest_count: finalGuestCount,
+        message: wishes.trim()
+      };
+
+      const syncTasks = [];
+
+      // 1. Google Spreadsheet Sync (Live Cloud Storage)
+      if (rsvp.googleScriptUrl) {
+        syncTasks.push(
+          fetch(rsvp.googleScriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          }).catch(err => {
+            console.warn("Google Sheet sync notice:", err);
+          })
+        );
+      }
+
+      // 2. Direct Email Notification to jazeeljazz9789@gmail.com
       if (rsvp.notificationEmail) {
-        try {
-          await fetch(`https://formsubmit.co/ajax/${rsvp.notificationEmail}`, {
+        syncTasks.push(
+          fetch(`https://formsubmit.co/ajax/${rsvp.notificationEmail}`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -74,30 +97,13 @@ export default function RSVPSection() {
               "_template": "table",
               "_captcha": "false"
             })
-          });
-        } catch (emailErr) {
-          console.warn("Direct email alert notice:", emailErr);
-        }
+          }).catch(emailErr => {
+            console.warn("Direct email alert notice:", emailErr);
+          })
+        );
       }
 
-      // 2. Google Spreadsheet sync (via Google Apps Script Web App)
-      if (rsvp.googleScriptUrl) {
-        try {
-          await fetch(rsvp.googleScriptUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              guest_name: trimmedName,
-              attendance: isAttending ? "Joyfully Accepts" : "Regretfully Declines",
-              guest_count: finalGuestCount,
-              message: wishes.trim()
-            })
-          });
-        } catch (err) {
-          console.warn("Google Sheet sync notice:", err);
-        }
-      }
+      await Promise.allSettled(syncTasks);
 
       setStatus({
         type: "success",
