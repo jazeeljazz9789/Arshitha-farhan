@@ -62,6 +62,31 @@ export default function RSVPSection() {
     const waUrl = `https://wa.me/91${rsvp.contactPhone}?text=${encodeURIComponent(waText)}`;
 
     try {
+      // 1. Direct Email Notification to jazeeljazz9789@gmail.com
+      if (rsvp.notificationEmail) {
+        try {
+          await fetch(`https://formsubmit.co/ajax/${rsvp.notificationEmail}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              "Guest Name": trimmedName,
+              "Attendance": isAttending ? `Joyfully Accepts (${finalGuestCount} Guests)` : "Regretfully Declines",
+              "Guest Count": finalGuestCount,
+              "Wishes & Duas": wishes.trim() || "(No message provided)",
+              "_subject": `💍 New Wedding RSVP: ${trimmedName} (${isAttending ? 'Attending' : 'Declined'})`,
+              "_template": "table",
+              "_captcha": "false"
+            })
+          });
+        } catch (emailErr) {
+          console.warn("Direct email alert notice:", emailErr);
+        }
+      }
+
+      // 2. Optional Google Sheet sync
       if (rsvp.googleScriptUrl) {
         try {
           await fetch(rsvp.googleScriptUrl, {
@@ -80,7 +105,7 @@ export default function RSVPSection() {
         }
       }
 
-      // Automatically launch WhatsApp so the host directly receives the message
+      // 3. Automatically launch WhatsApp so the host directly receives the message on phone
       try {
         window.open(waUrl, "_blank", "noopener,noreferrer");
       } catch (err) {
@@ -94,8 +119,8 @@ export default function RSVPSection() {
         guestCount: finalGuestCount,
         wishes: wishes.trim(),
         waUrl,
-        title: isAttending ? "RSVP Prepared for WhatsApp!" : `Thank you, ${trimmedName}`,
-        message: `Your message has been formatted for the host (+91 ${rsvp.contactPhone}). If WhatsApp did not open automatically, tap the button below to deliver your message:`
+        title: isAttending ? "RSVP Submitted Successfully!" : `Thank you, ${trimmedName}`,
+        message: `Thank you! Your response has been emailed to the host (${rsvp.notificationEmail || "jazeeljazz9789@gmail.com"}) and prepared for WhatsApp (+91 ${rsvp.contactPhone}).`
       });
 
       try {

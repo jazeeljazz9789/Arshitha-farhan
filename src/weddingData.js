@@ -113,6 +113,7 @@ export const WEDDING_CONFIG = {
     declineText: "Regretfully Declines",
     submitText: "Send Response",
     contactPhone: "9677717960",
+    notificationEmail: "jazeeljazz9789@gmail.com",
     googleScriptUrl: ""
   },
   footer: {
