@@ -19,7 +19,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] sm:min-h-screen w-full flex flex-col justify-between items-center text-center px-4 sm:px-6 py-8 sm:py-14 md:py-20 overflow-hidden text-white"
+      className="relative min-h-[calc(100svh-3.75rem)] sm:min-h-[calc(100svh-4rem)] w-full flex flex-col justify-center items-center text-center px-4 sm:px-6 py-10 sm:py-12 overflow-hidden text-white"
     >
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <img
@@ -30,7 +30,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-black/65 backdrop-blur-[0.5px]"></div>
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto my-auto flex flex-col items-center space-y-4 sm:space-y-6">
+      <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center space-y-4 sm:space-y-6">
         <FadeIn delay={100}>
           <p className="font-sans text-[11px] sm:text-sm tracking-[0.22em] sm:tracking-[0.3em] uppercase text-[#b89b63] font-medium drop-shadow-sm">
             {couple.homeSubtitle}
@@ -78,7 +78,7 @@ export default function HeroSection() {
         </FadeIn>
       </div>
 
-      <FadeIn delay={650} className="relative z-20 pt-6 pb-2 sm:pt-8 sm:pb-4 flex flex-col items-center">
+      <FadeIn delay={650} className="relative z-20 mt-8 sm:mt-10 pb-2 flex flex-col items-center">
         <button
           onClick={handleScrollDown}
           type="button"
